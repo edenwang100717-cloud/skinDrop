@@ -1,0 +1,19 @@
+const { contextBridge, ipcRenderer } = require('electron')
+
+contextBridge.exposeInMainWorld('sd', {
+  skins: {
+    list: () => ipcRenderer.invoke('sd:skins:list'),
+    create: (payload) => ipcRenderer.invoke('sd:skins:create', payload),
+    rename: (payload) => ipcRenderer.invoke('sd:skins:rename', payload),
+    texture: (id) => ipcRenderer.invoke('sd:skins:texture', id),
+    saveTexture: (payload) => ipcRenderer.invoke('sd:skins:saveTexture', payload),
+    exportPng: (payload) => ipcRenderer.invoke('sd:skins:exportPng', payload),
+    importPng: () => ipcRenderer.invoke('sd:skins:importPng'),
+    update: (payload) => ipcRenderer.invoke('sd:skins:update', payload),
+    remove: (id) => ipcRenderer.invoke('sd:skins:remove', id),
+  },
+  settings: {
+    get: () => ipcRenderer.invoke('sd:settings:get'),
+    set: (patch) => ipcRenderer.invoke('sd:settings:set', patch),
+  },
+})
