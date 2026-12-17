@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'))
@@ -29,4 +30,14 @@ await fs.writeFile(
     description: '皮肤编辑器：在 worlDrop 里直接改皮肤并导入世界',
   }, null, 2) + '\n',
 )
+
+// 模块发布物永远是一份 zip；module/ 只作为构建中间目录
+const zipPath = path.join(root, 'skinDrop-module.zip')
+const versionedZip = path.join(root, 'build', `skinDrop-module-${pkg.version}.zip`)
+await fs.mkdir(path.join(root, 'build'), { recursive: true })
+await fs.rm(zipPath, { force: true })
+execFileSync('zip', ['-qr', zipPath, '.', '-x', '*.DS_Store', '-x', '__MACOSX/*'], { cwd: out })
+await fs.copyFile(zipPath, versionedZip)
 console.log(`[module] skinDrop 模块已生成: ${out}`)
+console.log(`[module] 发布 zip: ${zipPath}`)
+console.log(`[module] 版本 zip: ${versionedZip}`)

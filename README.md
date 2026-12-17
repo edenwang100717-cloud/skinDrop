@@ -22,13 +22,15 @@ pnpm start
 
 ```bash
 pnpm run build       # 构建独立版 dist/
-pnpm run module      # 构建 worlDrop 模块 module/
+pnpm run module      # 构建模块，并生成 skinDrop-module.zip
 bash scripts/build-dmg.sh   # 生成 build/skinDrop.dmg
 ```
 
 ## 作为 worlDrop 模块
 
-`module/` 目录是可直接安装的模块。把整个 `module` 文件夹拖进 worlDrop 窗口即可安装或更新。
+发布格式是 **`skinDrop-module.zip`**。直接把这个 zip 拖进 worlDrop 窗口即可安装或更新，不需要先解压。
+
+`module/` 只是本地构建的中间目录，不随仓库发布。
 
 ## 测试
 

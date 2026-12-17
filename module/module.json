@@ -1,9 +1,0 @@
-{
-  "id": "skindrop",
-  "name": "skinDrop",
-  "version": "0.2.0.3",
-  "entry": "index.html",
-  "icon": "icon.png",
-  "logo": "logo.svg",
-  "description": "皮肤编辑器：在 worlDrop 里直接改皮肤并导入世界"
-}
